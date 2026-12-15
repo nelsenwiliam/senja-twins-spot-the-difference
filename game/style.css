@@ -27,7 +27,18 @@ body {
 .statLabel { display: block; font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; opacity: .85; }
 .stat strong { font-size: 22px; line-height: 1.15; }
 .stat.big strong { font-size: 28px; }
-#clock.low { color: #ff8fab; }
+#clock.low { color: #ff8fab; animation: clockPulse .5s ease-in-out infinite alternate; }
+@keyframes clockPulse { from { transform: scale(1); } to { transform: scale(1.14); } }
+#timeTrack {
+  height: 7px; margin: 0 6px 9px; border-radius: 999px; overflow: hidden;
+  background: rgba(255,240,214,.12); border: 1px solid rgba(255,217,138,.25);
+}
+#timeFill {
+  height: 100%; width: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #2a9d8f, #ffd166 55%, #e2703a);
+  transition: width .2s linear;
+}
+#timeFill.low { background: linear-gradient(90deg, #c94f6d, #ff5d73); }
 .controls { display: flex; gap: 8px; }
 button {
   font: inherit; font-weight: 600; cursor: pointer;

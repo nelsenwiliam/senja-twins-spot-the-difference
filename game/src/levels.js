@@ -9,6 +9,7 @@ export const LEVELS = [
     id: "pasar-senja",
     name: "Pasar Senja",
     subtitle: "Dusk market, just before the lamps take over",
+    difficulty: "Gentle",
     seconds: 150,
     hints: 3,
     diffs: [
@@ -19,13 +20,14 @@ export const LEVELS = [
       { id: "lantern", x: 466, y: 176, r: 30, label: "A lantern glows a different colour" },
       { id: "balloons", x: 546, y: 248, r: 36, label: "The balloon bunch lost one" },
       { id: "cat", x: 202, y: 364, r: 34, label: "The crate cat is not the same cat" },
-      { id: "jars", x: 392, y: 348, r: 34, label: "A jar on the shelf went missing" },
+      { id: "jars", x: 308, y: 284, r: 34, label: "A jar on the shelf went missing" },
     ],
   },
   {
     id: "pelabuhan-fajar",
     name: "Pelabuhan Fajar",
     subtitle: "Dawn harbour, boats waking up",
+    difficulty: "Steady",
     seconds: 165,
     hints: 3,
     diffs: [
@@ -43,6 +45,7 @@ export const LEVELS = [
     id: "rumah-kaca",
     name: "Rumah Kaca",
     subtitle: "The glasshouse at golden hour",
+    difficulty: "Tricky",
     seconds: 180,
     hints: 2,
     diffs: [

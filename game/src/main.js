@@ -34,8 +34,20 @@ function fmtTime(sec) {
 }
 function say(text) { $("message").textContent = text; }
 
+/* The dusk bar: the clock as a shrinking strip of sunset, so the time
+   pressure is visible even when you are staring at the pictures. */
+function paintTimeBar() {
+  const fill = $("timeFill");
+  if (!fill) return;
+  const frac = Math.max(0, Math.min(1, state.timeLeft / level().seconds));
+  fill.style.width = `${(frac * 100).toFixed(1)}%`;
+  fill.classList.toggle("low", state.timeLeft <= 20 && state.playing);
+}
+
 function refreshHud() {
-  $("levelName").textContent = `${level().name} — ${level().subtitle}`;
+  $("levelName").textContent =
+    `${level().name} · ${level().difficulty} — ${level().subtitle}`;
+  paintTimeBar();
   $("remaining").textContent = remaining();
   $("versusCount").textContent = remaining();
   $("foundCount").textContent = `${state.found.size} / ${level().diffs.length}`;
@@ -170,11 +182,14 @@ function drawFrame(now) {
     paintScene(ctx, level(), side);
     for (const d of level().diffs) if (state.found.has(d.id)) drawMarker(ctx, d, now);
     if (state.hint && now < state.hint.until) {
-      const t = (state.hint.until - now) / 2600;
-      const r = 34 + (1 - t) * 46 + Math.sin(now / 130) * 5;
+      const t = Math.max(0, Math.min(1, (state.hint.until - now) / 2600));
+      const r = Math.max(10, 34 + (1 - t) * 46 + Math.sin(now / 130) * 5);
+      ctx.setLineDash([9, 7]);
       ctx.beginPath(); ctx.arc(state.hint.x, state.hint.y, r, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(255,209,102,${0.25 + t * 0.6})`; ctx.lineWidth = 3;
-      ctx.setLineDash([8, 7]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = "rgba(43,33,53,.55)"; ctx.lineWidth = 7; ctx.stroke();
+      ctx.beginPath(); ctx.arc(state.hint.x, state.hint.y, r, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(255,209,102,${0.45 + t * 0.55})`; ctx.lineWidth = 4;
+      ctx.stroke(); ctx.setLineDash([]);
     }
     for (const w of state.wrongMarks) {
       if (w.side !== side || now > w.until) continue;
@@ -215,6 +230,7 @@ function loop(now) {
     if (state.timeLeft <= 0) { state.timeLeft = 0; finishLevel(false); }
     $("clock").textContent = fmtTime(state.timeLeft);
     $("clock").classList.toggle("low", state.timeLeft <= 20);
+    paintTimeBar();
   }
   drawFrame(now);
   requestAnimationFrame(loop);
@@ -269,6 +285,8 @@ window.addEventListener("keydown", (event) => {
   } else if (event.key === "Tab") {
     cur.side = cur.side === 0 ? 1 : 0; cur.keyboard = true; event.preventDefault();
   } else if (event.key === "Enter" || event.key === " ") {
+    // A focused button keeps its own Enter/Space; only aim-mark otherwise.
+    if (event.target && event.target.tagName === "BUTTON") return;
     guess(cur.x, cur.y, cur.side); event.preventDefault();
   } else if (event.key === "h" || event.key === "H") useHint();
   else if (event.key === "r" || event.key === "R") startLevel(state.levelIndex);
@@ -296,7 +314,7 @@ function applyShot(name) {
   state.shot = true;
   if (p.hintAt) {
     const d = level().diffs.find((x) => x.id === p.hintAt);
-    state.hint = { x: d.x, y: d.y, until: performance.now() + 60000 };
+    state.hint = { x: d.x, y: d.y, until: Infinity };
   }
   say(`${state.found.size} ringed — ${remaining()} still hiding in ${level().name}.`);
   refreshHud();

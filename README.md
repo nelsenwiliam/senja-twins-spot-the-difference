@@ -16,7 +16,9 @@ Three hand-drawn canvas scenes, no images and no network:
 Click either picture to mark a spot. Finds ring both twins with a spark
 burst and a rising chime; wrong guesses cost 5 seconds and break your
 streak multiplier. Limited hints ring a hiding spot with a dashed bell
-circle for −40 points. Keyboard play: arrows aim, Tab swaps picture,
+circle for −40 points, and a sunset bar under the HUD shrinks with the
+clock (it pulses red under 20 seconds). The scenes step up Gentle →
+Steady → Tricky. Keyboard play: arrows aim, Tab swaps picture,
 Enter marks, H hints, R restarts, 1–3 picks a scene, M mutes.
 
 Play it by serving `game/` with any static server and opening
